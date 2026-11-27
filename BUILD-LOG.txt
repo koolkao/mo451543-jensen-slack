@@ -1,0 +1,28 @@
+Build log: Lean v4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, from-scratch build of this package's two modules (.lake/build removed first; Mathlib already compiled), 2026-11-27T18:43Z.
+Unedited lake output. The two warning lines (and the ⚠ marks) are Lake's notice that Mathlib supports the new
+module system and that MO451543.lean does not start with `module`; they are not proof warnings.
+
+$ lake build
+⚠ [18250/18255] Built MO451543 (24s)
+warning: MO451543.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18255] Ran MO451543:irArts
+warning: MO451543.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18253/18255] Built Check (15s)
+info: Check.lean:110:0: 'MO451543.pow_four_in_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:111:0: 'MO451543.not_comparison_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:112:0: 'pow_four_not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:113:0: 'not_indepComparison_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:114:0: 'MO451543.comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:115:0: 'MO451543.comparison_iff_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:116:0: 'MO451543.comparison_iff_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:117:0: 'MO451543.indepComparison_iff_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:118:0: 'MO451543.indepComparison_iff_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18255 jobs).
+
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" MO451543.lean Check.lean
+(no matches)
+
+$ wc -l MO451543.lean Check.lean
+     838 MO451543.lean
+     118 Check.lean
+     956 total

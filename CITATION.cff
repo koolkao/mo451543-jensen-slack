@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+title: "Only quadratics compare the two Jensen slacks (Lean-checked for finite couplings): an answer to MathOverflow 451543"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: software
+abstract: >-
+  Answer to MathOverflow 451543. For a coupling with E[Y|X] = X and mu(Y) = E[X|Y], the asker conjectured that
+  E[f(X) - f(mu(Y))] <= E[f(Y) - f(X)] (1) holds whenever f is convex with convex second derivative. The conjecture
+  is false: f(x) = x^4 violates (1) for an explicit three-atom coupling, and also under independent additive noise.
+  Theorem 1: a convex f satisfies (1) for every finitely supported coupling iff f(t) = a t^2 + b t + c with a >= 0.
+  Theorem 2: the same holds within couplings Y = X + Z with Z independent of X and E Z = 0. Lean-checked (Lean 4 /
+  Mathlib v4.36.0, finitely supported couplings): the explicit three-atom x^4 violation, the existence of an
+  independent-noise x^4 violation (through Theorem 2), and Theorems 1 and 2 for convex, continuous and (Theorem 1)
+  differentiable f. The displayed independent-noise examples are checked in exact rational arithmetic in Python. Proved on paper only: (1) for convex quadratics and all
+  square-integrable couplings with E[Y|X] = X (the asker's argument), and the extension of both theorems to arbitrary f. Known
+  ingredients (the Bregman identity of Banerjee-Guo-Wang 2005; symmetric Bregman divergences come only from
+  quadratics) are credited. The independent-noise family was found in brainstorms with Gemini 4 Neon and
+  Fable. Written by Claude Code agents directed by the author, who is responsible for the work.
+version: 1.0.0
+date-released: 2026-11-27
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/mo451543-jensen-slack"
+keywords: [Jensen's inequality, conditional expectation, martingale coupling, Bregman divergence, convex functions, functional equations, Lean 4, MathOverflow]
+references:
+  - type: generic
+    title: "Comparing the slackness of Jensen's inequality for some coupled random variables (MathOverflow question 451543)"
+    authors: [{family-names: Blanc, given-names: Guy}]
+    year: 2023
+    url: "https://mathoverflow.net/questions/451543"
+  - type: article
+    title: "On the optimality of conditional expectation as a Bregman predictor"
+    authors:
+      - {family-names: Banerjee, given-names: A.}
+      - {family-names: Guo, given-names: X.}
+      - {family-names: Wang, given-names: H.}
+    journal: "IEEE Transactions on Information Theory"
+    volume: 51
+    issue: 7
+    start: 2664
+    end: 2669
+    year: 2005
+    doi: 10.1109/TIT.2005.850145
+  - type: article
+    title: "Sided and symmetrized Bregman centroids"
+    authors: [{family-names: Nielsen, given-names: Frank}, {family-names: Nock, given-names: Richard}]
+    journal: "IEEE Transactions on Information Theory"
+    volume: 55
+    issue: 6
+    start: 2882
+    end: 2904
+    year: 2009
+    doi: 10.1109/TIT.2009.2018176
+  - type: article
+    title: "Jensen gaps and the decomposition principle"
+    authors: [{family-names: Hu, given-names: Lilian}, {family-names: Wang, given-names: Ruodu}]
+    year: 2026
+    identifiers: [{type: other, value: "arXiv:2610.33786"}]
+    url: "https://arxiv.org/abs/2610.33786"
