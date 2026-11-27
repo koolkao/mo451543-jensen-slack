@@ -118,7 +118,7 @@ hypothesis needed), and the other remarks in NOTE.md §6. The explicit independe
 | `NOTE.md` | the mathematics, the Lean summary, the remarks and the credits |
 | `MO451543.lean` | the Lean proof |
 | `Check.lean` | the restatement from the MathOverflow text, and the axiom report |
-| `BUILD-LOG.txt` | a clean build on the pinned toolchain |
+| `BUILD-LOG.txt` | a from-scratch build on the pinned toolchain |
 | `code/` | exact-arithmetic checks of the examples and of the derivative formulas (not needed for the proof) |
 | `REVIEW-RESPONSES.md`, `reviews/` | the referee reviews (of the mathematics and of this package before publication) and our responses |
 
