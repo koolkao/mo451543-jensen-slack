@@ -1,0 +1,13 @@
+y^2 - m^2 = y**2*(2*y**2 + 1)*(4*y**4 - 2*y**2 + 1)/(2*y**4 + 1)**2
+H = Q(y^2)/(2y^4+1)^4: ok
+Bernstein coefficients of Q on [0,1/2]: [6, 36/7, 409/84, 677/140, 156/35, 86/21, 239/56, 15/8]
+Q_hom identity: ok
+Q^(k)(1/2), k = 0..7: [15/8, -67/2, -431, -5208, -48624, -304320, -961920, -645120]
+Q(1/2+s) - Q(1/2+s+d): all 28 coefficients positive
+unique positive root u0 = 0.542296918817763  r = sqrt(u0) = 0.736408119739159
+central bound m^2 <= 2/27 on |y| <= 1: ok (so m^4 <= 4/729)
+tail bound: (y - 1/y)^4 - m(y)^4 >= 7/50 for y^2 >= 9/4: ok (11 positive coefficients)
+tail bound: (y - 1/y)^4 - m(y)^4 >= 29/50 for y^2 >= 4: ok (11 positive coefficients)
+F(0) = 3(E m(Z)^4 - 1) decomposition: ok
+E[(Z-1/Z)^4; |Z|>=1] = 56q/3 - 8p: ok
+ALL ALGEBRA CHECKS PASSED

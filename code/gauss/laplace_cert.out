@@ -1,0 +1,10 @@
+17-atom prior: 17 atoms; E X^2 and E X^4 are exact rationals:
+  E X^2 = 364923501787/100000000000
+  E X^4 = 19909629141280012531/100000000000000000
+  E mu(Y)^4 <= 171.132999247   Delta_x4 <= -0.067882058   (upper endpoints rounded up)
+  CERTIFIED: Delta_x4 < 0 for 17-atom prior
+73-atom prior (normalised): 73 atoms; E X^2 and E X^4 are exact rationals:
+  E X^2 = 18613956343/2857142858
+  E X^4 = 44846282720797/80000000024
+  E mu(Y)^4 <= 514.482327277   Delta_x4 <= -1.006898256   (upper endpoints rounded up)
+  CERTIFIED: Delta_x4 < 0 for 73-atom prior (normalised)

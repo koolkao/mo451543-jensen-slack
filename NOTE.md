@@ -1,7 +1,8 @@
 # Only quadratics compare the two Jensen slacks: an answer to MathOverflow 451543
 
 Ming-Chih Kao (Stanford University), 27 November 2026. Lean 4 / Mathlib files: `MO451543.lean` (proof) and
-`Check.lean` (restatement and axiom report). Section 5 lists exactly what is machine-checked.
+`Check.lean` (restatement and axiom report). Section 5 lists exactly what is machine-checked. Version 1.1 adds a
+follow-up for Gaussian noise in `NOTE-gaussian.md`, with its own Lean file `Gauss451543.lean`.
 
 ## 1. The question
 
@@ -194,8 +195,10 @@ completes the proofs of Theorems 1 and 2. In Lean: `comparison_iff_of_continuous
   counterexample is a counterexample. The "if" direction holds for every square-integrable coupling with E[Y | X] = X
   (Section 3.1).
   Without square integrability, (1) can read ∞ − ∞ ≤ ∞ − ∞.
-- **What is not addressed.** Smaller classes of couplings, for example independent noise with a prescribed noise
-  law, are not studied here. Theorem 2 covers all finitely supported noise laws together.
+- **What is not addressed here.** Smaller classes of couplings, for example independent noise with a prescribed
+  noise law, are not studied in this note. Theorem 2 covers all finitely supported noise laws together. For
+  Gaussian noise, see `NOTE-gaussian.md` (version 1.1): there (1) holds for x⁴ and for every e^{cx}, but not for
+  |x|, and x⁴ fails again under Laplace noise.
 
 ## 5. What the Lean files prove
 

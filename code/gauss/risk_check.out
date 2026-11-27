@@ -1,0 +1,11 @@
+x =  0.00  slack from the risk =    0.144067489851786   -F(x) =    0.144067489851786
+x =  0.30  slack from the risk =    0.326543397465408   -F(x) =    0.326543397465408
+x =  0.70  slack from the risk =     1.03582834277053   -F(x) =     1.03582834277053
+x =  1.00  slack from the risk =     1.73089453234029   -F(x) =     1.73089453234029
+x =  1.50  slack from the risk =      2.7050458996347   -F(x) =      2.7050458996347
+x =  2.00  slack from the risk =     3.03368336775489   -F(x) =     3.03368336775489
+x =  3.00  slack from the risk =     2.08923284316471   -F(x) =     2.08923284316471
+x =  5.00  slack from the risk =    0.503713527773917   -F(x) =    0.503713527773917
+x =  8.00  slack from the risk =    0.147094926570423   -F(x) =    0.147094926570423
+x = 12.00  slack from the risk =   0.0596063153501967   -F(x) =   0.0596063153501967
+the two computations agree to 1e-20 at every x, and F(x) < 0 there

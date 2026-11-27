@@ -18,12 +18,24 @@ abstract: >-
   square-integrable couplings with E[Y|X] = X (the asker's argument), and the extension of both theorems to arbitrary f. Known
   ingredients (the Bregman identity of Banerjee-Guo-Wang 2005; symmetric Bregman divergences come only from
   quadratics) are credited. The independent-noise family was found in brainstorms with Gemini 4 Neon and
-  Fable. Written by Claude Code agents directed by the author, who is responsible for the work.
-version: 1.0.0
+  Fable. Version 1.1 adds a follow-up for Gaussian noise Y = X + sigma Z, sigma > 0, Z ~ N(0,1) independent of X
+  (NOTE-gaussian.md). Theorem A: if E X^4 < infinity, then E X^4 - E mu(Y)^4 < 6 sigma^2 E X^2 + 3 sigma^4, so (1)
+  holds strictly for x^4. Theorem B: if E|X| and E e^{cX} are finite, then E e^{c mu(Y)} >= e^{-c^2 sigma^2/2} E e^{cX}
+  (sharp), so (1) holds for e^{cx}. Corollary C: (1) holds on the cone spanned by convex quadratics, (x+a)^4 and
+  e^{cx}, under the moment hypotheses of all terms (every convex quartic, cosh). Contrasts: |x| still fails under
+  Gaussian noise, and x^4 fails under Laplace noise (certified 17-atom example). Theorems A and B are proved on paper;
+  the algebraic identities and pointwise inequalities listed in NOTE-gaussian.md section 6 are Lean-checked
+  (Gauss451543.lean), while Stein's identity, the Gaussian integrals, conditional expectations and Fubini are not.
+  One step of Theorem A, the sign of F(0), is computer-assisted, with two independent certificates (exact rational
+  enclosures of four normal constants, and an interval-arithmetic bound on F(0)); the two contrasts are also
+  computer-assisted. Astra 6.2 proposed, in review, the analytic bound for F(0) < 0, the cosh comparison and the
+  Laplace certificate; Gemini 4 Neon the sharpness of Theorem B; both the exact exterior integrals of the Laplace
+  certificate. Written by Claude Code agents directed by the author, who is responsible for the work.
+version: 1.1.0
 date-released: 2026-11-27
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo451543-jensen-slack"
-keywords: [Jensen's inequality, conditional expectation, martingale coupling, Bregman divergence, convex functions, functional equations, Lean 4, MathOverflow]
+keywords: [Jensen's inequality, conditional expectation, martingale coupling, Bregman divergence, convex functions, functional equations, Gaussian noise, posterior mean, Bayes risk, Lean 4, MathOverflow]
 references:
   - type: generic
     title: "Comparing the slackness of Jensen's inequality for some coupled random variables (MathOverflow question 451543)"
@@ -59,3 +71,62 @@ references:
     year: 2026
     identifiers: [{type: other, value: "arXiv:2610.33786"}]
     url: "https://arxiv.org/abs/2610.33786"
+  - type: article
+    title: "Estimation of the mean of a multivariate normal distribution"
+    authors: [{family-names: Stein, given-names: Charles M.}]
+    journal: "The Annals of Statistics"
+    volume: 9
+    issue: 6
+    start: 1135
+    end: 1151
+    year: 1981
+    doi: 10.1214/aos/1176345632
+  - type: article
+    title: "Variation diminishing transformations: a direct approach to total positivity and its statistical applications"
+    authors:
+      - {family-names: Brown, given-names: Lawrence D.}
+      - {family-names: Johnstone, given-names: Iain M.}
+      - {family-names: MacGibbon, given-names: K. Brenda}
+    journal: "Journal of the American Statistical Association"
+    volume: 76
+    start: 824
+    end: 832
+    year: 1981
+    doi: 10.1080/01621459.1981.10477730
+  - type: article
+    title: "Bayesian risk with Bregman loss: a Cramér-Rao type bound and linear estimation"
+    authors:
+      - {family-names: Dytso, given-names: Alex}
+      - {family-names: Fauß, given-names: Michael}
+      - {family-names: Poor, given-names: H. Vincent}
+    journal: "IEEE Transactions on Information Theory"
+    volume: 68
+    issue: 3
+    start: 1985
+    end: 2000
+    year: 2022
+    doi: 10.1109/TIT.2021.3130381
+  - type: article
+    title: "Functional inequalities from the fundamental limits of Bayesian estimation"
+    authors: [{family-names: Li, given-names: S.}, {family-names: Zadik, given-names: I.}]
+    year: 2026
+    identifiers: [{type: other, value: "arXiv:2611.05831"}]
+    url: "https://arxiv.org/abs/2611.05831"
+  - type: article
+    title: "On Polya frequency functions. I. The totally positive functions and their Laplace transforms"
+    authors: [{family-names: Schoenberg, given-names: I. J.}]
+    journal: "Journal d'Analyse Mathématique"
+    volume: 1
+    start: 331
+    end: 374
+    year: 1951
+    doi: 10.1007/BF02790092
+  - type: article
+    title: "Bayesian estimation and prediction using asymmetric loss functions"
+    authors: [{family-names: Zellner, given-names: Arnold}]
+    journal: "Journal of the American Statistical Association"
+    volume: 81
+    start: 446
+    end: 451
+    year: 1986
+    doi: 10.1080/01621459.1986.10478289

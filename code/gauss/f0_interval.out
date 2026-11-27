@@ -1,0 +1,6 @@
+CERTIFIED (interval arithmetic, cells 2^-11 on [-4, 4]): F(0) <= -0.129274448027 < 0 (upper endpoint rounded up)
+r = 0.736408119739  positive lobe int_{|y|<r} H phi = 2.145170159  negative part = -2.289237649
+F(0) = -0.144067489851786  3(E m(Z)^4 - 1) = -0.144067489851786  E m(Z)^4 = 0.951977503383
+E[(Z-1/Z)^4; |Z|>=1] = 1.02579894390072  56q/3 - 8p = 1.02579894390072
+x^2 F(x) at x = 20: -8.2026391   asymptotic -8 - 79.5/x^2 - 609/x^4: -8.2025562
+x^2 F(x) at x = 50: -8.0318978   asymptotic -8 - 79.5/x^2 - 609/x^4: -8.0318974

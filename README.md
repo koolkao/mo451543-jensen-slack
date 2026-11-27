@@ -2,8 +2,8 @@
 
 ## 1. The question and the result
 
-MathOverflow [451543](https://mathoverflow.net/questions/451543) (Guy Blanc, 27 July 2023; unanswered as of
-27 November 2026) asks the following. Let f : ℝ → ℝ be convex, and let X, Y be coupled so that E[Y | X] = X. Put
+MathOverflow [451543](https://mathoverflow.net/questions/451543) (Guy Blanc, 27 July 2023; no answer other than ours when
+last checked, 27 November 2026) asks the following. Let f : ℝ → ℝ be convex, and let X, Y be coupled so that E[Y | X] = X. Put
 μ(Y) = E[X | Y]. For which f does
 
     E[f(X) − f(μ(Y))] ≤ E[f(Y) − f(X)]        (1)
@@ -33,6 +33,26 @@ Theorem 2), differentiated in a small parameter, force the trapezoid identity
 f(d) − f(c) = ((d − c)/2)(f'(c) + f'(d)). That identity makes f quadratic. Averaging over shifts handles f that is
 only continuous.
 
+### 1.1 Version 1.1: Gaussian noise (`NOTE-gaussian.md`)
+
+Fix the noise law: Y = X + σZ with σ > 0 and Z ~ N(0, 1) independent of X, and μ(Y) = E[X | Y].
+
+- **Theorem A.** If E X⁴ < ∞, then E X⁴ − E μ(Y)⁴ < 6σ² E X² + 3σ⁴, so (1) holds strictly for f(x) = x⁴.
+- **Theorem B.** If E|X| < ∞ and E e^{cX} < ∞, then E e^{cμ(Y)} ≥ e^{−c²σ²/2} E e^{cX} (sharp), so (1) holds
+  for f(x) = e^{cx}.
+- **Corollary C.** (1) holds for every finite nonnegative combination of convex quadratics, (x + a)⁴ and e^{cx},
+  under the moment hypotheses of all its terms. This includes every convex quartic and cosh(cx).
+- **Contrasts.** Under Gaussian noise, f(x) = |x| still fails (Δ = −0.1507 for X = ±1, σ = 1). Under Laplace
+  noise of variance 1, x⁴ fails again for an explicit symmetric 17-atom law of X (Δ ≤ −0.0678, certified).
+- **How it is checked.** Theorems A and B are proved on paper. The algebraic identities and pointwise inequalities
+  listed in NOTE-gaussian.md §6 are checked in Lean (`Gauss451543.lean`): the closed form of the Stein integrand H, its sign
+  pattern, the pointwise comparison behind F(x) < e^{−x²/2} cosh(xr) F(0) for x ≠ 0, and the bounds on the estimator. The
+  probabilistic steps (Stein's identity, conditional expectations, Gaussian integrals) are not formalized. One step
+  of Theorem A is computer-assisted: the sign of F(0), which rests on four normal-distribution constants. It has
+  two independent certificates: exact rational enclosures of those constants (`code/gauss/f0_rational.py`) and an
+  interval-arithmetic bound on F(0) itself (`code/gauss/f0_interval.py`). The Laplace counterexample is certified in interval arithmetic
+  (`code/gauss/laplace_cert.py`). NOTE-gaussian.md §6 has the full table.
+
 ## 2. How to check
 
 Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4.36.0) and Mathlib (commit
@@ -41,15 +61,18 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 
 ```
 lake exe cache get   # downloads the compiled Mathlib (several GB)
-lake build           # builds MO451543.lean and Check.lean
+lake build           # builds MO451543.lean, Gauss451543.lean and Check.lean
 ```
 
 The build prints `#print axioms` for every main theorem. Each must report only
-`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of both modules. Neither file contains `sorry`,
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the three modules. No file contains `sorry`,
 `admit`, `axiom` or `native_decide`.
 
 Numerics (optional; Python 3, standard library only): `sh code/run_all.sh` reproduces every `code/*.out` file in a
-few seconds. `code/examples.py` checks the x⁴ examples and the asker's examples in exact rational arithmetic,
+few seconds.
+For the Gaussian follow-up, `sh code/gauss/run_all.sh` reproduces every `code/gauss/*.out` file. It needs sympy,
+mpmath and numpy (`f0_rational.py` needs only the standard library), and takes about ten minutes, most of it in
+`laplace_cert.py`. `code/examples.py` checks the x⁴ examples and the asker's examples in exact rational arithmetic,
 and the x log x example of NOTE.md Remark 6.2 in floating point together with an exact integer sign check.
 
 ## 3. The Lean statements
@@ -96,10 +119,35 @@ and the x log x example of NOTE.md Remark 6.2 in floating point together with an
 hypothesis needed), and the other remarks in NOTE.md §6. The explicit independent-noise examples are checked by
 `code/examples.py`, not in Lean.
 
+- **`Gauss451543.lean`** (v1.1) checks the algebraic and pointwise steps of Theorem A and the two exponential
+  inequalities of Theorem B (namespace `MO451543Gauss`, noise variance 1):
+  ```lean
+  def m (y : ℝ) : ℝ := 2 * y ^ 3 * (y ^ 2 - 1) / (2 * y ^ 4 + 1)
+  def H (y : ℝ) : ℝ := 3 * m y ^ 4 - 4 * y * m y ^ 3 + y ^ 4 + 12 * m y ^ 2 * dm y - 12 * y ^ 2 + 6
+  theorem H_eq (y : ℝ) : H y = Q (y ^ 2) / (2 * y ^ 4 + 1) ^ 4
+  theorem exists_root : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ (∀ y : ℝ, |y| < r → 0 < H y) ∧
+      (∀ y : ℝ, r < |y| → H y < 0)
+  theorem cosh_comparison {r : ℝ} (hr : 0 ≤ r) (hpos : ∀ y : ℝ, |y| < r → 0 < H y)
+      (hneg : ∀ y : ℝ, r < |y| → H y < 0) (x y : ℝ) :
+      H y * (Real.cosh (x * y) - Real.cosh (x * r)) ≤ 0
+  theorem tail_bound_two {y : ℝ} (hy : 4 ≤ y ^ 2) : 29 / 50 ≤ (y - 1 / y) ^ 4 - m y ^ 4
+  ```
+  Here `dm` is the derivative of `m` (`hasDerivAt_m`) and `Q` is the degree-7 polynomial of NOTE-gaussian.md §3.
+  The other declarations are listed in NOTE-gaussian.md §6. `Check.lean` pins `m`, `dm` and `H` by `rfl`, restates
+  the facts with the formulas written out (the helper lemmas of the sign pattern and the cosh comparison enter
+  through `gauss_pointwise`, which it proves from them), and prints their axioms. Everything is built on this
+  repository's pin (Lean v4.36.0); the Gaussian file uses recent Mathlib names and has not been built on older
+  toolchains. Stein's identity, the Gaussian integrals, conditional expectations and Fubini are paper only.
+
 ## 4. What is standard and what is new
 
 - **New, as far as we have searched:** the counterexample to the asker's conjecture, and Theorems 1 and 2. The
   searches covered the MathOverflow thread, Math.SE, Zenodo, GitHub, arXiv and OpenAlex (NOTE.md §7).
+- **Gaussian follow-up (v1.1), new as far as we have searched:** Theorems A and B, Corollary C and the two
+  contrasts (NOTE-gaussian.md §8). Theorem B has a short proof and may be folklore. The tools are known: the
+  Bregman excess-risk identity, Stein's identity, and signing a risk through the Gaussian kernel. The nearest
+  recent work, Li and Zadik (arXiv:2611.05831, 2026), proves lower bounds on Bregman Bayes risks in the Gaussian
+  channel for log-concave priors, the opposite direction and a different class of generators.
 - **Known ingredients.** The Bregman Pythagorean identity behind the heuristic is from Banerjee, Guo and Wang, IEEE
   Trans. Inform. Theory 51(7) (2005). That a symmetric Bregman divergence must come from a quadratic is folklore
   (stated as known by Nielsen and Nock, IEEE Trans. Inform. Theory 55(6) (2009)). Mean-value functional equations
@@ -109,17 +157,23 @@ hypothesis needed), and the other remarks in NOTE.md §6. The explicit independe
   the variance. That is a different property. Neither theorem implies the other: on ℝ both select the convex
   quadratics, and on (0, ∞) the two properties differ (NOTE.md, Remark 6.2).
 - **Credits.** The quadratic case and the |x| counterexample are the asker's. The independent-noise family behind
-  Theorem 2 was found separately in brainstorms by Gemini 4 Neon and by Fable (NOTE.md §7).
+  Theorem 2 was found separately in brainstorms by Gemini 4 Neon and by Fable (NOTE.md §7). In the Gaussian
+  follow-up, the analytic proof of F(0) < 0, the cosh comparison and the convexity certificate for the Laplace
+  example were proposed by Astra 6.2 in its review, the sharpness of Theorem B by Gemini 4 Neon, and the exact
+  exterior integrals of the Laplace certificate by both (NOTE-gaussian.md §9).
 
 ## 5. Contents
 
 | File | What it is |
 |---|---|
 | `NOTE.md` | the mathematics, the Lean summary, the remarks and the credits |
+| `NOTE-gaussian.md` | v1.1: the Gaussian-noise follow-up (Theorems A, B, Corollary C, contrasts) |
 | `MO451543.lean` | the Lean proof |
-| `Check.lean` | the restatement from the MathOverflow text, and the axiom report |
+| `Gauss451543.lean` | v1.1: the Lean checks of the algebraic and pointwise steps of Theorems A and B |
+| `Check.lean` | the restatement from the MathOverflow text, the restatement of the Gaussian facts, and the axiom report |
 | `BUILD-LOG.txt` | a from-scratch build on the pinned toolchain |
 | `code/` | exact-arithmetic checks of the examples and of the derivative formulas (not needed for the proof) |
+| `code/gauss/` | v1.1: the certificates for the Gaussian follow-up (exact, rational and interval arithmetic) and numerical cross-checks |
 | `REVIEW-RESPONSES.md`, `reviews/` | the referee reviews (of the mathematics and of this package before publication) and our responses |
 
 ## 6. Authorship, AI disclosure, license
@@ -128,7 +182,8 @@ hypothesis needed), and the other remarks in NOTE.md §6. The explicit independe
 - The proofs, the Lean code and this text were written by Claude Code agents (Anthropic) directed by the owner.
 - Brainstorms by Gemini 4 Neon and Fable contributed the independent-noise family. Independent automated reviews
   checked the mathematics (Fable, Astra 6.2, Gemini 4 Neon) and the package before publication (Astra 6.2 and
-  Gemini 4 Neon, separately).
+  Gemini 4 Neon, separately). The same holds for the v1.1 Gaussian follow-up: its reviews are in `reviews/gauss-*.md`
+  and `reviews/prepub-v1.1-*.md`, and Astra 6.2 contributed parts of its proof (above).
 - The owner directed the work and is responsible for it.
 - Code and text: Apache License 2.0 (`LICENSE`). The question quoted in `NOTE.md` and in the header of `Check.lean`
   is by Guy Blanc on MathOverflow, licensed CC BY-SA 4.0.

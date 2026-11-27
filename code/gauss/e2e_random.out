@@ -1,0 +1,2 @@
+3000 random laws: min Delta_x4 (sigma = 1 units) = 3.000155  max F at an atom = -1.8e-05
+8992 exponential cases: min E e^(c mu) / (e^(-c^2/2) E e^(cX)) = 1.039112 (Theorem B says >= 1)

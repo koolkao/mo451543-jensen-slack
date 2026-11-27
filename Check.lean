@@ -1,4 +1,5 @@
 import MO451543
+import Gauss451543
 
 /-!
 # Independent check: MathOverflow 451543 restated from the question text
@@ -116,3 +117,87 @@ example (f : ℝ → ℝ) : IndepComparison f ↔ ∀ (n m : ℕ) (a p : Fin n �
 #print axioms comparison_iff_of_convex
 #print axioms indepComparison_iff_of_continuous
 #print axioms indepComparison_iff_of_convex
+
+/-! ## Gaussian follow-up (NOTE-gaussian.md): the algebraic and pointwise steps of Theorem A
+
+Noise variance 1. The estimator is `m y = 2y^3(y^2-1)/(2y^4+1)`, and `H` is the Stein (SURE) integrand of its
+risk under the Bregman loss of `x^4`: `risk(x) - (6x^2 + 3) = E H(x + Z)`. The definitions are pinned by `rfl`,
+and the statements below are written with the explicit formulas. The probabilistic steps are not formalized. -/
+
+example : MO451543Gauss.m = fun y : ℝ => 2 * y ^ 3 * (y ^ 2 - 1) / (2 * y ^ 4 + 1) := rfl
+example : MO451543Gauss.dm =
+    fun y : ℝ => (4 * y ^ 8 + 4 * y ^ 6 + 10 * y ^ 4 - 6 * y ^ 2) / (2 * y ^ 4 + 1) ^ 2 := rfl
+example : MO451543Gauss.H = fun y : ℝ => 3 * MO451543Gauss.m y ^ 4 - 4 * y * MO451543Gauss.m y ^ 3 + y ^ 4
+    + 12 * MO451543Gauss.m y ^ 2 * MO451543Gauss.dm y - 12 * y ^ 2 + 6 := rfl
+
+-- `dm` is the derivative of `m`
+example (y : ℝ) : HasDerivAt (fun t : ℝ => 2 * t ^ 3 * (t ^ 2 - 1) / (2 * t ^ 4 + 1))
+    ((4 * y ^ 8 + 4 * y ^ 6 + 10 * y ^ 4 - 6 * y ^ 2) / (2 * y ^ 4 + 1) ^ 2) y :=
+  MO451543Gauss.hasDerivAt_m y
+
+-- `m^3` (the function in Stein's identity) has derivative `3 m^2 m'`
+example (y : ℝ) : HasDerivAt (fun t : ℝ => (2 * t ^ 3 * (t ^ 2 - 1) / (2 * t ^ 4 + 1)) ^ 3)
+    (3 * (2 * y ^ 3 * (y ^ 2 - 1) / (2 * y ^ 4 + 1)) ^ 2 *
+      ((4 * y ^ 8 + 4 * y ^ 6 + 10 * y ^ 4 - 6 * y ^ 2) / (2 * y ^ 4 + 1) ^ 2)) y :=
+  MO451543Gauss.hasDerivAt_m_cube y
+
+-- the pointwise decomposition behind `F(0) = 3 (E m(Z)^4 - 1)`
+example (y : ℝ) : MO451543Gauss.H y = (3 * MO451543Gauss.m y ^ 4 - 3)
+    + (12 * MO451543Gauss.m y ^ 2 * MO451543Gauss.dm y - 4 * y * MO451543Gauss.m y ^ 3)
+    + (y ^ 4 - 12 * y ^ 2 + 9) :=
+  MO451543Gauss.H_decomp y
+
+-- the closed form `H y = Q (y^2) / (2y^4+1)^4`
+example (y : ℝ) : MO451543Gauss.H y = (-128 * (y ^ 2) ^ 7 - 888 * (y ^ 2) ^ 6 + 800 * (y ^ 2) ^ 5
+    - 136 * (y ^ 2) ^ 4 - 96 * (y ^ 2) ^ 3 + 49 * (y ^ 2) ^ 2 - 12 * y ^ 2 + 6) / (2 * y ^ 4 + 1) ^ 4 :=
+  MO451543Gauss.H_eq y
+
+/-- The pointwise facts behind `F(x) = E H(x + Z) < 0` for all `x` (NOTE-gaussian.md, Lemma 2): `H` changes sign
+once on `(0, ∞)`, at some `r ∈ (0, 1)`, and `H y (cosh (x y) - cosh (x r)) ≤ 0`, strictly when `x ≠ 0`, `|y| < r`. -/
+theorem gauss_pointwise : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ (∀ y : ℝ, |y| < r → 0 < MO451543Gauss.H y) ∧
+    (∀ y : ℝ, r < |y| → MO451543Gauss.H y < 0) ∧
+    (∀ x y : ℝ, MO451543Gauss.H y * (Real.cosh (x * y) - Real.cosh (x * r)) ≤ 0) ∧
+    (∀ x y : ℝ, x ≠ 0 → |y| < r → MO451543Gauss.H y * (Real.cosh (x * y) - Real.cosh (x * r)) < 0) := by
+  obtain ⟨r, hr0, hr1, hpos, hneg⟩ := MO451543Gauss.exists_root
+  exact ⟨r, hr0, hr1, hpos, hneg, MO451543Gauss.cosh_comparison hr0.le hpos hneg,
+    fun x y hx hy => MO451543Gauss.cosh_comparison_strict hr0.le hpos hx hy⟩
+
+-- the pointwise bounds on `m` used for `E m(Z)^4 < 1` (NOTE-gaussian.md, Lemma 3)
+example (y : ℝ) : MO451543Gauss.m y ^ 2 ≤ y ^ 2 := MO451543Gauss.abs_m_le y
+example (y : ℝ) (hy : y ^ 2 ≤ 1) : MO451543Gauss.m y ^ 4 ≤ 4 / 729 := MO451543Gauss.m_pow_four_le_central hy
+example (y : ℝ) (hy : y ≠ 0) : MO451543Gauss.m y ^ 4 ≤ (y - 1 / y) ^ 4 := MO451543Gauss.m_pow_four_le hy
+example (y : ℝ) (hy : 9 / 4 ≤ y ^ 2) : 7 / 50 ≤ (y - 1 / y) ^ 4 - MO451543Gauss.m y ^ 4 :=
+  MO451543Gauss.tail_bound_three_halves hy
+example (y : ℝ) (hy : 4 ≤ y ^ 2) : 29 / 50 ≤ (y - 1 / y) ^ 4 - MO451543Gauss.m y ^ 4 :=
+  MO451543Gauss.tail_bound_two hy
+
+-- the conditional Bregman excess of `x^4`, and the two exponential inequalities of Theorem B
+example (a μ : ℝ) : 3 * a ^ 4 - 4 * a ^ 3 * μ + μ ^ 4 = (a - μ) ^ 2 * (2 * a ^ 2 + (a + μ) ^ 2) :=
+  MO451543Gauss.bregman_factor a μ
+example (a μ : ℝ) : 0 ≤ 3 * a ^ 4 - 4 * a ^ 3 * μ + μ ^ 4 := MO451543Gauss.bregman_gap a μ
+example (u b : ℝ) : Real.exp b * (1 + u - b) ≤ Real.exp u := MO451543Gauss.exp_tangent u b
+example (s : ℝ) : 2 - Real.exp s ≤ Real.exp (-s) := MO451543Gauss.exp_case s
+
+/-! ## Axiom report for the Gaussian follow-up -/
+
+#print axioms gauss_pointwise
+#print axioms MO451543Gauss.hasDerivAt_m
+#print axioms MO451543Gauss.hasDerivAt_m_cube
+#print axioms MO451543Gauss.H_eq
+#print axioms MO451543Gauss.H_decomp
+#print axioms MO451543Gauss.Q_pos_of_le_half
+#print axioms MO451543Gauss.Q_sign
+#print axioms MO451543Gauss.Q_strict_anti
+#print axioms MO451543Gauss.H_sign
+#print axioms MO451543Gauss.exists_root
+#print axioms MO451543Gauss.cosh_comparison
+#print axioms MO451543Gauss.cosh_comparison_strict
+#print axioms MO451543Gauss.abs_m_le
+#print axioms MO451543Gauss.m_pow_four_le
+#print axioms MO451543Gauss.m_pow_four_le_central
+#print axioms MO451543Gauss.tail_bound_three_halves
+#print axioms MO451543Gauss.tail_bound_two
+#print axioms MO451543Gauss.bregman_factor
+#print axioms MO451543Gauss.bregman_gap
+#print axioms MO451543Gauss.exp_tangent
+#print axioms MO451543Gauss.exp_case
