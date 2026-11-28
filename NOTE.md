@@ -1,6 +1,6 @@
 # Only quadratics compare the two Jensen slacks: an answer to MathOverflow 451543
 
-Ming-Chih Kao (Stanford University), 27 November 2026. Lean 4 / Mathlib files: `MO451543.lean` (proof) and
+Ming-Chih Kao, 27 November 2026. Lean 4 / Mathlib files: `MO451543.lean` (proof) and
 `Check.lean` (restatement and axiom report). Section 5 lists exactly what is machine-checked. Version 1.1 adds a
 follow-up for Gaussian noise in `NOTE-gaussian.md`, with its own Lean file `Gauss451543.lean`.
 
@@ -318,7 +318,7 @@ are listed in `REVIEW-RESPONSES.md`. Their reports and our responses are in `rev
 
 ## 8. Authorship and AI disclosure
 
-Ming-Chih Kao (Stanford University, GitHub @koolkao). The proofs, the Lean code and this text were written by
+Ming-Chih Kao (GitHub @koolkao). The proofs, the Lean code and this text were written by
 Claude Code agents (Anthropic) directed by the owner, with brainstorms and reviews by the models named in Section 7.
 The owner directed the work and is responsible for it. The question quoted in Section 1 is by Guy Blanc on
 MathOverflow and is licensed CC BY-SA 4.0.

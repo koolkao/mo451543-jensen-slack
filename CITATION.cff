@@ -4,7 +4,7 @@ title: "Only quadratics compare the two Jensen slacks (Lean-checked for finite c
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Answer to MathOverflow 451543. For a coupling with E[Y|X] = X and mu(Y) = E[X|Y], the asker conjectured that

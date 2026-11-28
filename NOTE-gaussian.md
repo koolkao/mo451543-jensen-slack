@@ -1,6 +1,6 @@
 # Gaussian noise: x⁴ and e^{cx} do satisfy the slack comparison (follow-up to MathOverflow 451543)
 
-Ming-Chih Kao (Stanford University), 27 November 2026. Version 1.1 of this repository. `NOTE.md` shows that only
+Ming-Chih Kao, 27 November 2026. Version 1.1 of this repository. `NOTE.md` shows that only
 quadratics satisfy (1) for all couplings, or even for all independent-noise couplings. This note fixes the noise
 law to be **Gaussian**. Then (1) holds for x⁴ and for every exponential e^{cx}, though not for |x|, and x⁴ fails
 again under Laplace noise. Section 6 says which steps are checked in Lean, which are proved on paper only, and which

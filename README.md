@@ -178,7 +178,7 @@ hypothesis needed), and the other remarks in NOTE.md §6. The explicit independe
 
 ## 6. Authorship, AI disclosure, license
 
-- Ming-Chih Kao (Stanford University, GitHub @koolkao).
+- Ming-Chih Kao (GitHub @koolkao).
 - The proofs, the Lean code and this text were written by Claude Code agents (Anthropic) directed by the owner.
 - Brainstorms by Gemini 4 Neon and Fable contributed the independent-noise family. Independent automated reviews
   checked the mathematics (Fable, Astra 6.2, Gemini 4 Neon) and the package before publication (Astra 6.2 and
